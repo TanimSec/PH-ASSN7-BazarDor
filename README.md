@@ -75,7 +75,7 @@ npm run dev                  # http://localhost:3000
 | Variable | Purpose |
 |---|---|
 | `MONGODB_URI` | Database for accounts |
-| `BETTER_AUTH_SECRET` | Signs sessions. Always set your own long random value |
+| `BETTER_AUTH_SECRET` | Signs sessions. Required: use your own long random value |
 | `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | Public URL of the app |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional Google sign-in |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Optional GitHub sign-in |

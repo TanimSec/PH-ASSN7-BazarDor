@@ -29,7 +29,7 @@ const getBaseUrl = () => {
 const databaseAdapter = db ? mongodbAdapter(db) : memoryAdapter(memoryDb);
 
 export const auth = betterAuth({
-  secret: process.env.BETTER_AUTH_SECRET || "bazardor-super-secret-auth-key-2026",
+  secret: process.env.BETTER_AUTH_SECRET,
   database: databaseAdapter,
   baseURL: getBaseUrl(),
   trustedOrigins: [
@@ -38,7 +38,7 @@ export const auth = betterAuth({
     "http://localhost:3001",
     process.env.NEXT_PUBLIC_APP_URL || "",
     process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "",
-    "https://*.vercel.app",
+    "https://ph-assn-7-bazar-dor.vercel.app",
   ].filter(Boolean),
   emailAndPassword: {
     enabled: true,
