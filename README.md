@@ -1,132 +1,98 @@
-# 🛒 বাজার দর (BazarDor)
+# বাজার দর (BazarDor)
 
-> ঢাকা সহ দেশের প্রধান প্রধান পাইকারি ও খুচরা বাজারের নিত্যপ্রয়োজনীয় পণ্যের নির্ভরযোগ্য আজকের বাজার দর মনিটরিং ও মূল্য বিশ্লেষণ ওয়েব অ্যাপ্লিকেশন।
+**Daily market prices for Bangladesh, in Bangla.** See today's price of rice, lentils, oil, vegetables, fish and more, spot what went up or down, and compare prices between markets.
 
----
+> চাল, ডাল, তেল, সবজি, মাছ, মাংসসহ নিত্যপণ্যের আজকের দর এক নজরে।
 
-## 🌐 Live & Repository Links
-- **Live Deployment Link:** [https://ph-assn-7-bazar-dor.vercel.app](https://ph-assn-7-bazar-dor.vercel.app)
-- **GitHub Repository Link:** [https://github.com/TanimSec/PH-ASSN7-BazarDor](https://github.com/TanimSec/PH-ASSN7-BazarDor)
+| | |
+|---|---|
+| Live site | https://ph-assn-7-bazar-dor.vercel.app |
+| Built for | Programming Hero, Batch 14, Assignment 7 |
 
----
+![BazarDor home page](docs/screenshots/home.webp)
 
-## 📖 Short Description (বর্ণনা)
-**বাজার দর (BazarDor)** হলো একটি আধুনিক, দ্রুতগতির ও রেস্পন্সিভ ফুল-স্ট্যাক ওয়েব অ্যাপ্লিকেশন যা ভোক্তাদের নিত্যপ্রয়োজনীয় পণ্যের (চাল, ডাল, তেল, সবজি, মাছ, মাংস, ডিম-দুধ, মসলা) সঠিক বাজার দর যাচাই করতে সাহায্য করে। এই প্ল্যাটফর্মে বিভিন্ন বাজারের মধ্যকার তুলনামূলক সর্বনিম্ন, সর্বাধিক ও জাতীয় গড় দর পর্যবেক্ষণ করা যায়।
+**Contents:** [How it works](#how-it-works) · [Features](#features) · [Screens](#screens) · [Architecture](#architecture) · [Tech stack](#tech-stack) · [Run it locally](#run-it-locally) · [Project structure](#project-structure)
 
----
+## How it works
 
-## 🛠️ Technologies Used (ব্যবহৃত প্রযুক্তিসমূহ)
-- **Frontend Framework:** Next.js 16 (App Router)
-- **Language:** TypeScript
-- **Styling:** Tailwind CSS v4 & Vanilla CSS (Figma / Penpot Design System)
-- **Authentication:** BetterAuth (Email/Password + Google & GitHub Social Login)
-- **Icons & UI:** Lucide React & Google Fonts (Hind Siliguri for authentic Bangla typography)
-- **Notifications:** React Hot Toast (`react-hot-toast`)
-- **Deployment Platform:** Vercel
+```mermaid
+flowchart LR
+  H[Home<br/>ticker, risers, fallers] --> C[Category<br/>sort by price]
+  H --> P{Signed in?}
+  C --> P
+  P -- yes --> D[Product details<br/>price per market]
+  P -- no --> S[Sign in] --> D
+```
 
----
+## Features
 
-## ✨ 5 Key Features (প্রধান ৫টি বৈশিষ্ট্য)
+| বাংলা | What it does |
+|---|---|
+| **লাইভ প্রাইস টিকার** | A moving strip under the menu shows prices and the daily change (▲ ▼) |
+| **আজ দাম বেড়েছে / কমেছে** | The biggest risers and fallers of the day |
+| **ক্যাটাগরি** | Eight categories with low-to-high and high-to-low sorting that reads Bangla digits (`১৪৮`) as real numbers |
+| **বাজারভিত্তিক তুলনা** | Highest, lowest and average price, plus a table for each market. Members only |
+| **অ্যাকাউন্ট** | Email and password, Google or GitHub, with a page to update your name and picture |
 
-### ১. 🔝 ফিগমা অনুসারী ন্যাভবার ও লাইভ প্রাইস টিকার (Marquee Ticker)
-- বাংলা ডাইনামিক তারিখ প্রদর্শনসহ ব্র্যান্ড লোগো।
-- ক্যাটাগরিভিত্তিক দ্রুত ফিল্টারিং এবং সক্রিয় ক্যাটাগরি হাইলাইট।
-- ন্যাভবারের নিচে অবিরাম চলমান (infinite scrolling) লাইভ প্রাইজ টিকার যা পণ্যের আজকের দর ও শতকরা হ্রাস-বৃদ্ধি (▲/▼) প্রদর্শন করে।
+Skeleton loaders, empty states, toasts and a custom 404 page are included.
 
-### ২. ⚖️ হোম পেজে মূল্য পরিবর্তন সেকশন (Top Risers & Fallers)
-- **আজ দাম বেড়েছে ▲:** শীর্ষ ৬টি মূল্যবৃদ্ধিকৃত পণ্যের বিশেষ হাইলাইট।
-- **আজ দাম কমেছে ▼:** শীর্ষ ৬টি হ্রাসকৃত পণ্যের বিশেষ হাইলাইট।
-- **সব পণ্য সেকশন:** ৩৩+ সকল নিত্যপ্রয়োজনীয় পণ্যের পূর্ণাঙ্গ গ্রিড যা মোবাইল, ট্যাবলেট ও ডেস্কটপে সুন্দরভাবে রেসপন্সিভ।
-- প্রতিটি কার্ডে বাংলা সংখ্যা (১৪৮ টাকা), একক (প্রতি কেজি/লিটার) ও স্ট্যাটাস ব্যাজ।
+## Screens
 
-### ৩. 📊 সুরক্ষিত প্রোডাক্ট ডিটেইলস ও বাজারভিত্তিক দর তুলনা (Protected Route)
-- শুধুমাত্র অথেন্টিকেটেড ব্যবহারকারীদের জন্য অ্যাক্সেসযোগ্য সুরক্ষিত রুট (`/product/[slug]`); অননুমোদিত প্রবেশে টোস্ট অ্যালার্টসহ রিডাইরেক্ট।
-- পণ্যের সর্বোচ্চ, সর্বনিম্ন এবং জাতীয় গড় মূল্যের সারসংক্ষেপ কার্ড।
-- দেশের বিভিন্ন বিভাগের (ঢাকা, চট্টগ্রাম, রাজশাহী, সিলেট, খুলনা, ময়মনসিংহ) পাইকারি বাজারের দামের তুলনামূলক বিস্তারিত টেবিল।
+| Category page | Sign in |
+|---|---|
+| ![Rice category with price cards](docs/screenshots/category.webp) | ![Sign-in page in Bangla](docs/screenshots/sign-in.webp) |
 
-### ৪. 🔀 ক্যাটাগরি পেজ ও চ্যালেঞ্জ ১: সংখ্যাভিত্তিক সর্টিং (Numeric Sorting)
-- ক্যাটাগরিভিত্তিক ফিল্টারিং পেজ (`/category/[slug]`)।
-- ড্রপডাউন অপশন: `ডিফল্ট`, `দাম: কম থেকে বেশি`, `দাম: বেশি থেকে কম` যা বাংলা সংখ্যার সঠিক নিউমেরিক ভ্যালু অনুযায়ী পণ্যের তালিকা সঠিকভাবে সাজায়।
-- ডেটা লোডিংয়ের সময় স্কেলিটন (Skeleton Loader) অ্যানিমেশন এবং ক্যাটাগরিতে পণ্য না থাকলে ফ্রেন্ডলি এম্পটি স্টেট।
+## Architecture
 
-### ৫. 🔐 BetterAuth প্রমাণীকরণ ও চ্যালেঞ্জ ৩: প্রোফাইল তথ্য আপডেট
-- ইমেইল/পাসওয়ার্ড ও সোশ্যাল লগইন (Google ও GitHub) সুবিধা।
-- প্রতিটি ধাপে রিয়েল-টাইম টোস্ট নোটিফিকেশন ও ফর্ম ভ্যালিডেশন।
-- **চ্যালেঞ্জ ৩:** প্রোফাইল রুটে (`/profile`) তথ্য আপডেট বোতাম যার মাধ্যমে ব্যবহারকারীকে আলাদা রুটে (`/profile/update`) নিয়ে BetterAuth ব্যবহারকারী তথ্য আপডেট API-এর মাধ্যমে নাম পরিবর্তন সম্পন্ন করা হয়।
+```mermaid
+flowchart LR
+  B[Browser] --> N[Next.js app]
+  N --> L[Data layer<br/>60-second cache]
+  L -- first try --> A1[BazarDor API]
+  L -- if it fails --> A2[Backup API]
+  N --> BA[Better Auth] <--> D[(MongoDB)]
+  BA --> G[Google and GitHub]
+```
 
----
+- **Two price sources:** if the first API fails, the app asks the second one.
+- **Fresh but fast:** prices are cached for 60 seconds.
+- **Always a menu:** if both APIs fail, the category list still shows from a built-in copy.
 
-## 🚀 Running the Project Locally (লোকালি চালানোর নিয়ম)
+## Tech stack
 
-১. রিপোজিটরি ক্লোন করুন:
+Next.js 16, TypeScript, Tailwind CSS 4, Better Auth, MongoDB, React Hot Toast, Lucide, and the Hind Siliguri font for Bangla text.
+
+## Run it locally
+
 ```bash
 git clone https://github.com/TanimSec/PH-ASSN7-BazarDor.git
 cd PH-ASSN7-BazarDor
-```
-
-২. ডিপেন্ডেন্সি ইনস্টল করুন:
-```bash
 npm install
+cp .env.example .env.local   # fill in the values
+npm run dev                  # http://localhost:3000
 ```
 
-৩. এনভায়রনমেন্ট ভ্যারিয়েবল কনফিগার করুন (`.env.local`):
-```env
-BETTER_AUTH_SECRET=bazardor-super-secret-auth-key-2026
-BETTER_AUTH_URL=http://localhost:3000
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+| Variable | Purpose |
+|---|---|
+| `MONGODB_URI` | Database for accounts |
+| `BETTER_AUTH_SECRET` | Signs sessions. Always set your own long random value |
+| `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | Public URL of the app |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional Google sign-in |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Optional GitHub sign-in |
+
+## Project structure
+
+```text
+src/
+  app/
+    category/[slug]/   sorted product list
+    product/[slug]/    members-only price comparison
+    profile/           account and update form
+    signin/  signup/   authentication pages
+  components/          navbar with ticker, hero, product card, footer
+  lib/                 price APIs, auth, Bangla number and date helpers
 ```
 
-৪. ডেভেলপমেন্ট সার্ভার চালু করুন:
-```bash
-npm run dev
-```
-ব্রাউজারে ওপেন করুন: [http://localhost:3000](http://localhost:3000)
+## Contact
 
-৫. প্রোডাকশন বিল্ড যাচাই করুন:
-```bash
-npm run build
-```
-
----
-
-## 📂 Project Structure (প্রজেক্ট কাঠামো)
-```
-├── public/
-│   ├── bazar-hero.png          # Hero banner image
-│   └── logo-icon.png           # Brand icon
-├── src/
-│   ├── app/
-│   │   ├── api/auth/[...all]/  # BetterAuth catch-all handler
-│   │   ├── category/[slug]/    # Category page with sort control
-│   │   ├── product/[slug]/     # Protected product details page
-│   │   ├── profile/            # User profile page
-│   │   │   └── update/         # C3: Profile update page
-│   │   ├── signin/             # Login page
-│   │   ├── signup/             # Registration page
-│   │   ├── globals.css         # Theme tokens & animations
-│   │   ├── layout.tsx          # Root layout with AuthProvider & Toaster
-│   │   ├── loading.tsx         # Global skeleton loader
-│   │   ├── not-found.tsx       # Custom 404 page
-│   │   └── page.tsx            # Home page (Hero, Risers, Fallers, All)
-│   ├── components/
-│   │   ├── footer.tsx          # Figma footer component
-│   │   ├── hero.tsx            # Hero banner & CTA
-│   │   ├── navbar.tsx          # Figma navbar & price ticker
-│   │   └── product-card.tsx    # Card & skeleton components
-│   ├── context/
-│   │   └── auth-context.tsx    # Auth state & notification context
-│   ├── lib/
-│   │   ├── api.ts              # Resilient dual-API layer
-│   │   ├── auth.ts             # BetterAuth server configuration
-│   │   ├── auth-client.ts      # BetterAuth React client
-│   │   └── utils.ts            # Bengali numbers & date utilities
-│   └── types/
-│       └── index.ts            # TypeScript interfaces
-└── README.md
-```
-
----
-
-## 👨‍💻 Author & Submission
-- **Student / Developer:** Tasnim Rahman Tanim (TanimSec)
-- **Batch:** Programming Hero Batch 14 - Assignment 07
+Made by **Tasnim Rahman Tanim** · [GitHub](https://github.com/TanimSec) · [LinkedIn](https://www.linkedin.com/in/contacttasnimrahmantanim)
